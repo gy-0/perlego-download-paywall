@@ -1,30 +1,149 @@
-# A Chrome extension to automate content downloads
+# Perlego下载 - 付费版
 
-# An active account is required.
+## 📚 Chrome扩展程序 - 自动化图书下载工具（付费版）
 
--  **To install this extension in chrome please follow the steps indicated [here](https://dev.to/ben/how-to-install-chrome-extensions-manually-from-github-1612).**
+### ⚠️ 重要说明
+**这是付费版本，每本书收费 ¥25 人民币。**
 
-After finishing the script, a ".html" file is generated in which it is possible to print in PDF
+- 需要有效的Perlego账户
+- 每本书需要单独购买才能下载
+- 购买记录永久保存在浏览器同步存储中
 
-In the PDF version, as it does not scroll automatically, I suggest pressing the scroll button and moving the mouse down slightly, or pressing the "Page Down" button to speed up the process.
+---
 
-It is very important to go to the end of the page of the saved .html file if you are going to print PDF, as very large files will not load completely until they reach the end of the page. ePUB books can be translated into other languages directly in the .html file
+## 🚀 安装方法
 
-If the file is so large that the browser cannot process it, you can edit the .html and cut it into parts to split the process, or use another browser to open the .html, I recommend Firefox which uses less memory.
+**安装此Chrome扩展，请按照[这里](https://dev.to/ben/how-to-install-chrome-extensions-manually-from-github-1612)的步骤操作。**
 
-> # New function to continue where you left off:
-Now you can reload the page if it's stuck, then just click again to start and continue where you left off, and just below there is a button to reset this continuity if necessary.
+---
 
-> # To use offline:
-It is very important to convert the .html to PDF otherwise it will not be possible to use it offline and also the images have an expiration date, so it is necessary to convert to PDF, if you don't know how to do this, just press "Ctrl + P" with the open .html file and select "Save as PDF"
+## 💰 付费功能说明
 
-# *Read the description of each format to avoid browser crashes*
+### 定价
+- **每本书：¥25 人民币**
+- 一次购买，永久下载权限
+- 购买记录云端同步（通过Chrome账户）
+
+### 购买流程
+1. 在Perlego阅读器打开想要的书籍：`https://ereader.perlego.com/1/book/(书籍ID)`
+2. 点击浏览器扩展图标
+3. 查看书籍ID和价格
+4. 点击"购买此书籍 (¥25)"按钮
+5. 确认购买后，下载按钮将被激活
+
+### 管理已购书籍
+- 点击"管理已购书籍"按钮查看购买历史
+- 支持清除所有购买记录（测试功能）
+- 购买统计显示在界面底部
+
+---
+
+## 📖 使用说明
+
+### 下载方式
+
+完成付费后，脚本会生成一个".html"文件，可以打印成PDF：
+
+**ePUB (auto) - 自动模式**
+- 自动滚动并下载所有章节
+- 适合大多数书籍
+- 速度较快
+
+**PDF (manual) - 手动模式**
+- 需要手动滚动加载内容
+- 建议按住滚动按钮并向下移动鼠标，或按"Page Down"键加速
+- 适合特殊格式书籍
+
+### 重要提示
+
+#### 📄 离线使用
+**必须将.html转换为PDF才能离线使用**，因为图片有过期时间。
+- 打开.html文件
+- 按 `Ctrl + P`
+- 选择"另存为PDF"
+
+#### 📏 大文件处理
+如果打印PDF时文件很大：
+1. 必须滚动到.html文件的末尾，否则不会完全加载
+2. 如果浏览器无法处理，可以编辑.html并拆分成多个部分
+3. 推荐使用Firefox打开大文件（内存占用更少）
+
+#### 🌐 ePUB翻译
+ePUB格式的书籍可以直接在.html文件中翻译成其他语言
+
+---
+
+## ⚡ 新功能：断点续传
+
+现在支持断点续传功能！
+- 如果页面卡住，可以重新加载
+- 再次点击下载按钮，会从上次停止的地方继续
+- 使用"清除下载进度"按钮可以重置续传记录
+
+---
+
+## 🎯 使用步骤
+
+1. **登录Perlego账户**
+2. **访问书籍页面**：`https://ereader.perlego.com/1/book/(书籍ID)`
+3. **点击扩展图标**
+4. **购买书籍**（¥25）
+5. **选择下载格式**（ePUB自动 或 PDF手动）
+6. **等待下载完成**
+7. **将.html转换为PDF**（Ctrl + P）
+
+---
+
+## 📊 界面说明
+
 <p align="start">
 <img src="https://github.com/GladistonXD/perlego-download/assets/50533550/bfed5fbc-2122-4ab8-b948-e64619ad9b7d" alt="Description" width="50%" height="50%"/>
 </p>
 
-*After accessing the book normally via: `https://ereader.perlego.com/1/book/(ID*)` you can start the automation.*
+**新版界面包含：**
+- 📖 当前书籍ID显示
+- 💰 购买状态指示器
+- 🛒 购买按钮（¥25）
+- 📥 下载按钮（ePUB/PDF）
+- 🔄 清除下载进度
+- ⚙️ 管理已购书籍
+- 📈 购买统计
 
->*There are no guarantees of functionality, feel free to take this code and use it as you see fit, there will probably be no updates as I am in the 7 day free period, some books may have specific bugs because I didn't have time to test all the possibilities.*
+---
 
-[<img src="https://github.com/user-attachments/assets/d8c9ad65-1188-4f4a-9cd5-433f5e8de31f" width="250" alt="Donate with PayPal">](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=8BGXZC3GHQBL2)
+## ⚠️ 免责声明
+
+- 此扩展仅供学习和研究使用
+- 需要有效的Perlego账户
+- 某些书籍可能存在特定bug（未全面测试）
+- 不保证所有书籍都能完美下载
+- 请遵守版权法和Perlego服务条款
+
+---
+
+## 🔧 技术特性
+
+- **版本**: 4.0（付费版）
+- **Manifest**: v3
+- **付费系统**: 基于chrome.storage.sync
+- **价格**: ¥25/本
+- **数据存储**: 云端同步（Chrome账户）
+- **支付验证**: 前端+后端双重验证
+
+---
+
+## 📝 更新日志
+
+### v4.0 - 付费版发布
+- ✅ 添加付费墙系统（¥25/本）
+- ✅ 购买记录云端同步
+- ✅ 已购书籍管理功能
+- ✅ 双重下载验证机制
+- ✅ 全新UI界面
+- ✅ 购买统计显示
+
+### v3.0 - 原版功能
+- ePUB自动下载
+- PDF手动下载
+- 断点续传功能
+- 进度条显示

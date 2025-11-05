@@ -1,17 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Perlego Download",
-  "version": "3.0",
-  "action": { 
+  "name": "Perlego下载 - 付费版",
+  "version": "4.0",
+  "description": "Perlego图书下载工具 - 付费版（每本书¥25）",
+  "action": {
     "default_popup": "popup.html"
   },
-  "background": { 
+  "background": {
     "service_worker": "background.js"
   },
-  "content_scripts": [ 
+  "content_scripts": [
     {
-      "matches": ["https://ereader.perlego.com/*"], 
-      "js": ["content.js"] 
+      "matches": ["https://ereader.perlego.com/*"],
+      "js": ["content.js"]
     }
   ],
   "icons": {
@@ -20,8 +21,12 @@
   "permissions": [
     "unlimitedStorage",
     "notifications",
-    "activeTab", 
+    "activeTab",
+    "tabs",
     "storage",
     "scripting"
+  ],
+  "host_permissions": [
+    "https://ereader.perlego.com/*"
   ]
 } 

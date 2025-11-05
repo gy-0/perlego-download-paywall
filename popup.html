@@ -1,16 +1,117 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Minha Extensão</title>
+  <title>Perlego下载 - 付费版</title>
   <style>
     body {
-      width: 200px;
+      width: 300px;
+      padding: 15px;
       text-align: center;
       font-family: Arial, sans-serif;
     }
 
-    #executar {
-      margin-bottom: 20px; 
+    h3 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .section {
+      margin-bottom: 15px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+
+    .book-info {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e74c3c;
+      margin: 10px 0;
+    }
+
+    .status {
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .status.purchased {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status.not-purchased {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    #purchaseBtn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    #purchaseBtn:hover {
+      background-color: #c0392b;
+    }
+
+    #purchaseBtn:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+
+    #executar, #manual {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    #executar:hover, #manual:hover {
+      background-color: #45a049;
+    }
+
+    #executar:disabled, #manual:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+
+    #clear {
+      background-color: #f39c12;
+      color: white;
+    }
+
+    #clear:hover {
+      background-color: #e67e22;
+    }
+
+    #manageBtn {
+      background-color: #3498db;
+      color: white;
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    #manageBtn:hover {
+      background-color: #2980b9;
     }
 
     #progressBar {
@@ -18,23 +119,97 @@
       height: 20px;
       background-color: #f0f0f0;
       border: 1px solid #ccc;
-      display: none; 
+      border-radius: 4px;
+      display: none;
+      margin: 10px 0;
     }
 
     #progress {
       width: 0;
       height: 100%;
       background-color: #4caf50;
+      border-radius: 4px;
+    }
+
+    .stats {
+      font-size: 11px;
+      color: #888;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    #bookIdDisplay {
+      font-family: monospace;
+      font-size: 11px;
+      color: #666;
+      word-break: break-all;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .payment-instructions {
+      font-size: 11px;
+      color: #555;
+      margin-top: 8px;
+      padding: 8px;
+      background-color: #e8f4f8;
+      border-radius: 4px;
+      text-align: left;
     }
   </style>
 </head>
 <body>
-  <button id="executar">ePUB (auto)</button>
-  <button id="manual">PDF (manual)</button>
-  <div id="progressBar">
-    <div id="progress"></div>
+  <h3>📚 Perlego下载 - 付费版</h3>
+
+  <!-- 书籍信息区 -->
+  <div class="section">
+    <div class="book-info">
+      <div>当前书籍ID:</div>
+      <div id="bookIdDisplay">加载中...</div>
+    </div>
+
+    <div id="purchaseStatus" class="status not-purchased">
+      未购买此书籍
+    </div>
+
+    <div class="price">¥25</div>
   </div>
-  <button id="clear" style="margin-top: 20px;">Clear continuity</button>
+
+  <!-- 购买按钮区 -->
+  <div class="section">
+    <button id="purchaseBtn">购买此书籍 (¥25)</button>
+    <div class="payment-instructions hidden" id="paymentInstructions">
+      <strong>付款说明:</strong><br>
+      1. 点击"确认购买"按钮<br>
+      2. 完成付款后即可下载<br>
+      3. 付费记录将永久保存
+    </div>
+  </div>
+
+  <!-- 下载按钮区 -->
+  <div class="section">
+    <button id="executar" disabled>ePUB (auto)</button>
+    <button id="manual" disabled>PDF (manual)</button>
+    <div id="progressBar">
+      <div id="progress"></div>
+    </div>
+  </div>
+
+  <!-- 管理按钮 -->
+  <div class="section">
+    <button id="clear">清除下载进度</button>
+    <button id="manageBtn">管理已购书籍</button>
+  </div>
+
+  <!-- 统计信息 -->
+  <div class="stats">
+    已购买: <span id="purchaseCount">0</span> 本书籍
+  </div>
+
+  <script src="paywall.js"></script>
   <script src="popup.js"></script>
 </body>
 </html> 
