@@ -76,6 +76,14 @@ function clicarEcapturarConteudoBruto(indice, pagefinal) {
 }
 
 async function abrirbotao(){
+    // 首先检查付费状态
+    const canProceed = await checkPaymentAndProceed();
+
+    if (!canProceed) {
+        console.log("用户取消付费或付费失败");
+        return;
+    }
+
     const botaoTOC = document.querySelector('button[data-test-locator="Icon-TOC"]');
     if (!botaoTOC) {
         console.log("Botão do Table of Contents não encontrado");
@@ -84,9 +92,9 @@ async function abrirbotao(){
 
         if (!conteudoTOC) {
             console.log("Conteúdo do Table of Contents não encontrado. Abrindo agora...");
-        
+
             botaoTOC.click();
-        
+
             setTimeout(() => {
                 conteudoTOC = document.querySelector('[data-test-locator="ToolbarPanel"]');
                 if (conteudoTOC) {

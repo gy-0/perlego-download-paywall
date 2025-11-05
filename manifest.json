@@ -8,10 +8,10 @@
   "background": { 
     "service_worker": "background.js"
   },
-  "content_scripts": [ 
+  "content_scripts": [
     {
-      "matches": ["https://ereader.perlego.com/*"], 
-      "js": ["content.js"] 
+      "matches": ["https://ereader.perlego.com/*"],
+      "js": ["paymentManager.js", "content.js"]
     }
   ],
   "icons": {

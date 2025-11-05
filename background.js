@@ -12,7 +12,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const id = tabs[0].id;
       chrome.scripting.executeScript({
         target: { tabId: id, allFrames: true },
-        files: ['contentmanual.js']
+        files: ['paymentManager.js', 'contentmanual.js']
       });
     });
   } else if (message.type === 'resetAndStartCapture') {

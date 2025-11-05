@@ -75,6 +75,14 @@ async function exibirMensagemInicial(pagefinal) {
 }
 
 async function startSearchingAndSaving() {
+    // 首先检查付费状态
+    const canProceed = await checkPaymentAndProceed();
+
+    if (!canProceed) {
+        console.log("用户取消付费或付费失败");
+        return;
+    }
+
     try {
         var elemento = document.querySelector('div[data-test-locator="pagination-total-chapter-numbers"]');
         var pagefinal = null;

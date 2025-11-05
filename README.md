@@ -1,6 +1,19 @@
-# A Chrome extension to automate content downloads
+# Perlego Download - Paywall Edition
 
-# An active account is required.
+# 付费墙版本 - 每本书收费 ¥25 人民币
+
+这是一个带付费功能的Chrome扩展，用于下载Perlego图书内容。
+
+## 付费功能说明
+
+- **价格**: 每本书需支付 ¥25 人民币
+- **付费方式**: 点击下载按钮时，如果该书未付费，会自动弹出付费对话框
+- **已购书籍管理**: 扩展会自动记录已购买的书籍，无需重复付费
+- **付费状态查看**: 在扩展弹出窗口中可以查看当前书籍的付费状态和已购书籍总数
+
+## 使用前提
+
+An active Perlego account is required.
 
 -  **To install this extension in chrome please follow the steps indicated [here](https://dev.to/ben/how-to-install-chrome-extensions-manually-from-github-1612).**
 
@@ -24,6 +37,22 @@ It is very important to convert the .html to PDF otherwise it will not be possib
 </p>
 
 *After accessing the book normally via: `https://ereader.perlego.com/1/book/(ID*)` you can start the automation.*
+
+## 付费流程
+
+1. 访问Perlego书籍页面
+2. 点击扩展图标，查看付费状态
+3. 点击"ePUB (auto)"或"PDF (manual)"按钮
+4. 如果未付费，会弹出付费对话框
+5. 点击"立即付费"按钮（演示版本，无需真实付款）
+6. 付费成功后，自动开始下载
+
+## 注意事项
+
+- 这是演示版本，付费功能仅作展示用途
+- 已购买的书籍信息存储在浏览器本地
+- 每本书的付费信息通过书籍ID识别
+- 可以在扩展弹出窗口中查看已购买的书籍数量
 
 >*There are no guarantees of functionality, feel free to take this code and use it as you see fit, there will probably be no updates as I am in the 7 day free period, some books may have specific bugs because I didn't have time to test all the possibilities.*
 
